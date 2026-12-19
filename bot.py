@@ -2,7 +2,7 @@ import asyncio
 import sqlite3
 import re
 import os
-from datetime import datetime
+from datetime import datetime, timezone, timedelta
 from aiohttp import web
 from aiogram import Bot, Dispatcher
 from aiogram.filters import Command
@@ -114,7 +114,8 @@ async def dele(m: Message):
 
 async def scheduler():
     while True:
-        now = datetime.now(); today = now.strftime("%Y-%m-%d"); ct = now.strftime("%H:%M"); wd = now.weekday()
+        now = datetime.now(timezone(timedelta(hours=3)))
+        today = now.strftime("%Y-%m-%d"); ct = now.strftime("%H:%M"); wd = now.weekday()
         cur.execute("SELECT id,chat_id,text,time FROM constant_tasks WHERE weekday=?",(wd,))
         for i,c,x,tm in cur.fetchall():
             if tm == ct:
